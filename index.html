@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μαθαίνω κιθάρα</title>
+<meta name="claude:search" content="Εφαρμογή εκμάθησης κιθάρας στα ελληνικά, με πάνω από είκοσι τραγούδια: ελληνικά παραδοσιακά, της αγάπης, σε ρυθμό ρεμπέτικου, γιορτινά. Ο χρήστης ακούει ήχο κιθάρας και βλέπει στην ταστιέρα πού μπαίνουν τα δάχτυλα, σε μελωδία ή συγχορδίες. Γράφει και δικά του τραγούδια με συγχορδίες. Guitar lesson player, chords and tab, songbook, with a large rosewood fretboard on a honey background.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0d565e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Κιθάρα">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Commissioner:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4c565,#24110e);--ink:light-dark(#2a1210,#fbe6bd);--card:light-dark(#fff3d6,#3a1e18);--go:light-dark(#0d565e,#7fd6d3);--goink:light-dark(#fff,#0b2b2e);--line:light-dark(#c08a35,#6d4030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Commissioner,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:20px 16px 56px}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,7vw,46px)}h2{font-size:28px;margin:36px 0 10px}
+p{margin:8px 0;max-width:66ch}
+button{font:600 18px/1.2 Commissioner,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:52px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--go);color:var(--goink);border-color:var(--go)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--go);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Μαθαίνω κιθάρα</h1>
+<style>
+#pick summary{list-style:none;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:60px}
+#pick summary::-webkit-details-marker{display:none}#pick summary b{font:800 24px/1.1 Alegreya,Georgia,serif}#pick summary span{font-weight:600;color:var(--go);text-align:end}
+#pick summary:focus-visible{outline:4px solid var(--go)}
+#cats{display:flex;flex-wrap:wrap;gap:8px}#cats button{min-height:46px;padding:4px 12px;font-size:17px}
+#songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+#songs button{text-align:start;padding-inline:10px}#songs small{display:block;font-weight:400;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+</style>
+<details id="pick"><summary><b id="title"></b><span>Άλλο τραγούδι</span></summary>
+<div id="cats" role="group" aria-label="Είδη"></div>
+<div id="songs" role="group" aria-label="Τραγούδια"></div></details>
+<div class="two" id="modes" role="group" aria-label="Τρόπος">
+<button id="mMel" aria-pressed="true">Μελωδία</button>
+<button id="mCh" aria-pressed="false">Συγχορδίες</button>
+</div>
+
+<style>
+#stage{background:#2c1410;color:#fbe6bd;border-radius:20px;padding:12px 10px 10px}
+#now{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px;min-height:66px}
+#big{font:800 40px/1 Alegreya,Georgia,serif}
+#how{font-size:17px;line-height:1.3;text-align:end}
+#neck{display:block;width:100%;height:auto}
+.ctl{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:12px}.ctl button{padding:6px 2px;font-size:17px}
+.ctl #play{background:var(--go);color:var(--goink);border-color:var(--go);font-size:22px;font-weight:800;min-height:64px}
+</style>
+<section id="stage">
+<div id="now"><div id="big"></div><div id="how"></div></div>
+<svg id="neck" viewBox="0 0 400 232" role="img" aria-label="Ταστιέρα κιθάρας"></svg>
+</section>
+<div class="ctl">
+<button id="prev">Πίσω</button>
+<button id="play">▶ Άκου</button>
+<button id="next">Επόμενο</button>
+</div>
+
+<style>
+#phr{background:var(--card);border-radius:18px;padding:14px;margin-top:12px}
+#phead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+#phead b{flex:1 1 100%}#phead button{min-width:52px;padding:6px}
+#bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bar{border-inline-start:3px solid var(--ink);padding-inline-start:8px}
+.ch{display:flex;gap:6px;min-height:36px}.ch button{min-height:36px;padding:2px 10px;font-size:17px;border-radius:10px;flex:1}
+.ns{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.n{border:3px solid transparent;border-radius:10px;padding:3px 6px;min-width:44px;min-height:44px;color:#1c0c0a;font-size:16px;line-height:1.15;text-align:center}
+.n small{display:block;font-size:13px;font-weight:400}
+.n.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
+.bar .on{outline:0}
+#opts{display:grid;gap:10px;margin-top:14px}
+#opts label{font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--go)}
+</style>
+<section id="phr" aria-label="Η φράση που παίζεται">
+<div id="phead"></div>
+<div id="bars"></div>
+</section>
+<div id="opts">
+<label for="spd">Ταχύτητα: <span id="spdv"></span></label>
+<input id="spd" type="range" min="30" max="110" step="5" value="65">
+<div class="two">
+<button id="loop" aria-pressed="false">Επανάληψη φράσης</button>
+<button id="met" aria-pressed="false">Μετρονόμος</button>
+</div>
+<button id="both" aria-pressed="true">Να ακούγεται και η συνοδεία</button>
+</div>
+<p id="about"></p>
+<p id="words" style="white-space:pre-line"></p>
+<button id="del" hidden>Σβήσε αυτό το τραγούδι</button>
+
+<style>
+#shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+#shapes button{padding:10px 6px;font-size:19px}#shapes svg{display:block;width:100%;max-width:150px;margin:4px auto 0}
+#tune{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#tune small{display:block;font-weight:400;font-size:15px}
+li{margin:8px 0}ol{padding-inline-start:26px;margin:0}
+</style>
+<h2>Οι συγχορδίες του τραγουδιού</h2>
+<p>Πάτησε μία για να την ακούσεις και να τη δεις στην ταστιέρα.</p>
+<div id="shapes"></div>
+
+<style>
+#mine{background:var(--card);border-radius:18px;padding:16px;margin-top:36px}#mine h2{margin:0 0 8px}
+#mine label{display:block;font-weight:600;margin-top:12px}
+#mine input,#mine select,#mine textarea{width:100%;font:400 18px/1.4 Commissioner,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px;min-height:52px}
+#pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:6px}#pal button{padding:4px;font-size:16px;background:var(--bg)}#pal small{display:block;font-weight:400}
+#seq{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;margin:12px 0;align-items:center}#seq span{background:var(--go);color:var(--goink);border-radius:8px;padding:6px 10px;font-weight:600}
+#mine a{color:var(--go);font-weight:600}#say{font-weight:600}
+</style>
+<section id="mine">
+<h2>Βάλε δικό σου τραγούδι</h2>
+<p>Για κάθε τραγούδι που αγαπάς και δεν είναι στη λίστα. Δίνεις τις συγχορδίες του με τη σειρά, μία για κάθε μέτρο, και η εφαρμογή τις παίζει και σου δείχνει τα δάχτυλα.</p>
+<p>Συγχορδίες βρίσκεις με την εφαρμογή σου <a href="https://chords-4all.pages.dev" target="_blank" rel="noopener">Συγχορδίες</a>.</p>
+<label for="myt">Τίτλος</label>
+<input id="myt" list="ideas" maxlength="80" autocomplete="off" placeholder="Γράψε τον τίτλο">
+<datalist id="ideas"><option value="Κι αν έμπλεξες με άλλον δεν πειράζει"></option></datalist>
+<p><a id="yt" href="https://www.youtube.com" target="_blank" rel="noopener">Άκουσε το τραγούδι στο YouTube</a></p>
+<label for="myr">Ρυθμός</label>
+<select id="myr"></select>
+<label>Συγχορδίες</label>
+<div id="pal"></div>
+<div id="seq"></div>
+<div class="two"><button id="undo">Σβήσε την τελευταία</button><button id="again">Διπλασίασέ τες</button></div>
+<label for="myw">Σημειώσεις ή λόγια, αν θέλεις</label>
+<textarea id="myw" rows="3" maxlength="4000"></textarea>
+<button id="keep" style="width:100%;margin-top:12px;background:var(--go);color:var(--goink)">Κράτησέ το στη λίστα μου</button>
+<p id="say" role="status"></p>
+<p><small>Μένει μόνο σε αυτή τη συσκευή και σε αυτόν τον περιηγητή.</small></p>
+</section>
+
+<h2>Πρώτα κούρδισε</h2>
+<p>Πάτησε κάθε χορδή και γύρνα το κλειδί ώσπου να ακούγεται ίδια η δική σου.</p>
+<div id="tune"></div>
+
+<h2>Πώς να το μάθεις</h2>
+<ol>
+<li>Άκου το τραγούδι δυο τρεις φορές, χωρίς να παίζεις.</li>
+<li>Πάτα «Επόμενο» και παίξε μία μία τις νότες, με την ησυχία σου.</li>
+<li>Άναψε την «Επανάληψη φράσης» και παίξε μαζί, στην αργή ταχύτητα.</li>
+<li>Όταν βγαίνει καθαρά, ανέβασε λίγο την ταχύτητα και πήγαινε στην επόμενη φράση.</li>
+</ol>
+<h2>Πώς διαβάζεται η ταστιέρα</h2>
+<p>Επάνω είναι η πιο λεπτή χορδή (1η) και κάτω η πιο χοντρή (6η), όπως τη βλέπεις όταν σκύβεις πάνω στην κιθάρα σου. Ο αριθμός στον κύκλο είναι το δάχτυλο: 1 δείκτης, 2 μέσος, 3 παράμεσος, 4 μικρό. Το 0 σημαίνει ανοιχτή χορδή και το × ότι δεν τη χτυπάς.</p>
+<p>Αν δεν ακούς ήχο στο κινητό, δυνάμωσε την ένταση και βγάλε το από το αθόρυβο.</p>
+<p><small>Έκδοση 22-12-2026, δεύτερη</small></p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const COL={C:'#ff6b5e',D:'#ff9f43',E:'#ffe14d',F:'#6fd36f',G:'#74cdf5',A:'#c9a4f2',B:'#ff9ccb'};
+const GR={C:'Ντο',D:'Ρε',E:'Μι',F:'Φα',G:'Σολ',A:'Λα',B:'Σι'},PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const OPEN=[40,45,50,55,59,64]; // 6η ... 1η
+const CH={
+ C:{n:'Ντο',s:'C',f:[-1,3,2,0,1,0],g:[0,3,2,0,1,0]},
+ G:{n:'Σολ',s:'G',f:[3,2,0,0,0,3],g:[2,1,0,0,0,3]},
+ F:{n:'Φα',s:'F',f:[-1,-1,3,2,1,1],g:[0,0,3,2,1,1]},
+ D7:{n:'Ρε 7',s:'D7',f:[-1,-1,0,2,1,2],g:[0,0,0,2,1,3]},
+ Am:{n:'Λα μινόρε',s:'Am',f:[-1,0,2,2,1,0],g:[0,0,2,3,1,0]},
+ E:{n:'Μι',s:'E',f:[0,2,2,1,0,0],g:[0,2,3,1,0,0]},
+ Dm:{n:'Ρε μινόρε',s:'Dm',f:[-1,-1,0,2,3,1],g:[0,0,0,2,3,1]},
+ Em:{n:'Μι μινόρε',s:'Em',f:[0,2,2,0,0,0],g:[0,2,3,0,0,0]},
+ D:{n:'Ρε',s:'D',f:[-1,-1,0,2,3,2],g:[0,0,0,1,3,2]},
+ A:{n:'Λα',s:'A',f:[-1,0,2,2,2,0],g:[0,0,1,2,3,0]},
+ A7:{n:'Λα 7',s:'A7',f:[-1,0,2,0,2,0],g:[0,0,2,0,3,0]},
+ E7:{n:'Μι 7',s:'E7',f:[0,2,0,1,0,0],g:[0,2,0,1,0,0]},
+ G7:{n:'Σολ 7',s:'G7',f:[3,2,0,0,0,1],g:[3,2,0,0,0,1]},
+ C7:{n:'Ντο 7',s:'C7',f:[-1,3,2,3,1,0],g:[0,3,2,4,1,0]},
+ B7:{n:'Σι 7',s:'B7',f:[-1,2,1,2,0,2],g:[0,2,1,3,0,4]},
+ Bm:{n:'Σι μινόρε',s:'Bm',f:[-1,-1,4,4,3,2],g:[0,0,3,4,2,1]},
+ Gm:{n:'Σολ μινόρε',s:'Gm',f:[-1,-1,0,3,3,3],g:[0,0,0,1,1,1]},
+ Cm:{n:'Ντο μινόρε',s:'Cm',f:[-1,-1,1,0,1,3],g:[0,0,1,0,2,4]},
+ Fm:{n:'Φα μινόρε',s:'Fm',f:[-1,-1,3,1,1,1],g:[0,0,3,1,1,1]}};
+// Μέτρο: [συγχορδίες, νότες]. Νότα: όνομα+οκτάβα*διάρκεια, R = παύση
+const tw1=[['C','C3 C3 G3 G3'],['F:2 C:2','A3 A3 G3*2'],['F:2 C:2','F3 F3 E3 E3'],['G:2 C:2','D3 D3 C3*2']];
+const tw2=[['C:2 F:2','G3 G3 F3 F3'],['C:2 G:2','E3 E3 D3*2']];
+const od1=[['C','E3 E3 F3 G3'],['G','G3 F3 E3 D3'],['C','C3 C3 D3 E3'],['G','E3*1.5 D3*.5 D3*2']];
+const od2=[...od1.slice(0,3),['G:2 C:2','D3*1.5 C3*.5 C3*2']];
+const ji=[['C','E3 E3 E3*2'],['C','E3 E3 E3*2'],['C','E3 G3 C3*1.5 D3*.5'],['C','E3*4']];
+const sl='G3*1.5 A3*.5 G3',sf=[['F','A3*2 A3'],['F','C4*1.5 B3*.5 A3'],['C',sl],['C','E3*3']];
+const sa=l=>[['','D3*2'],['G','G3*2 F#3 G3*2 A3*2'],['G','B3*2 A3 G3*4'],['C','C4 C4 C4 C4 B3 A3 G3'],l?['G','B3*3 R*4']:['G:5','B3*3 R*2']];
+const sc=l=>[['D7:3 C:4','D4 D4 D4 E4 D4 C4 B3'],['D7:3 G:4','A3*2 C4 B3 A3 G3 A3'],['G:3 D7:4','B3*2 B3 A3 G3 A3 B3'],l?['G','G3*3 R*4']:['G','G3*2 A3 B3*2 C4*2']];
+const g1=[['Am','C4*2 D4 E4*1.5 F4*.5 E4'],['G','D4*2 B3 G3*1.5 A3*.5 B3']],
+ g2=[['Am','C4*2 A3 A3*1.5 G#3*.5 A3'],['E','B3*2 G#3 E3*2 A3']],
+ g2b=[['Am','C4*2 A3 A3*1.5 G#3*.5 A3'],['E','B3*2 G#3 E3*3']],
+ g3=[['Am:3 E:3','C4*1.5 B3*.5 A3 G#3*1.5 F#3*.5 G#3'],['Am','A3*6']],
+ g4=[['C','G4*3 G4*1.5 F#4*.5 E4'],['G','D4*2 B3 G3*1.5 A3*.5 B3']];
+
+/* Περισσότερα τραγούδια: ανώνυμα παραδοσιακά και παλιές μελωδίες */
+const K7='1-2-3 · 1-2 · 1-2',K6='1-2-3 · 4-5-6',K4='1 · 2 · 3 · 4',K8='1-2-3-4 · 1-2 · 1-2';
+const ts1=[['Em','E4*3 D4 B3 C#4 A3'],['Bm','B3*2 C#4 A3*2 B3 C#4'],['Em','E4*2 E4 D4 B3 C#4 A3']];
+const ts2=[['Em','D4 C#4 E4 D4 C#4 B3 A3'],['Em','A3 G3 A3 B3 C#4 B3 A3'],['Dm:3 Em:4','G3*2 F3 E3*2 E3*2'],['D','E4*3 D4 C#4 B3 A3'],['D:3 Dm:4','G3 A3 B3 G3 F3 F3 E3']];
+const ek=[['G','D4 E4 D4 B3 C4 D4 C4 A3'],['G','B3 C4 B3 A3 G3 A3 B3 C4']];
+const kr=[['Dm','R D4*2 C4 D4*2 C4 B3'],['Am','R C4*2 B3 C4*2 B3 A3'],['G','R D4*2 B3 C4*2 B3 B3']];
+const am=[['G','G3*2 B3*.5 G3*.5'],['G','B3*2 A3'],['C','G3*2 E3'],['G','D3*2 D3']];
+const mb=[['C','E4 D4 C4'],['F','D4 C4 A3'],['C','G3 E3*2'],['C','R*2 G3']];
+const al=[['C','G3 C4 B3 C4'],['D7','D4 A3 D4*2'],['G7','C4 B3 A3 B3'],['C','C4*4']];
+const MORE=[
+{t:'Γερακίνα',k:'gr lo',l:'Μέτριο, 7/8',bar:7,bpm:240,st:[0,3,5],cnt:K7,
+ ph:[[['C','E3*2 F3 G3 A3 G3 F3'],['C','E3*7'],['C','E3*2 F3 G3 A3 G3 F3'],['C','E3*2 D3 E3 D3 C3*2']],
+ [['Am','C3*2 C3 D3 E3 D3 C3'],['Dm','D3*7'],['G7','E3*2 D3 D3 E3 D3 C3'],['C','C3*2 D3 E3 F3 G3 F3']],
+ [['G7','E3*3 D3*2 D3 C3'],['C','E3*3 E3 F3 G3 F3'],['G7','E3 E3*2 D3 E3 D3 C3'],['C','C3*7']]],
+ a:'Παραδοσιακός καλαματιανός της Μακεδονίας, για την κόρη που κίνησε για νερό.'},
+{t:'Τσανακαλιώτισσα',k:'gr lo',l:'Πιο δύσκολο, 7/8',bar:7,bpm:240,st:[0,3,5],cnt:K7,
+ ph:[[...ts1,['Bm','B3*5 R*2']],[...ts1,['Bm','B3*3 R*2 B3 C#4']],ts2,[['Em','E3*5 B3 C#4'],...ts2],
+ [['Em','E3*3 R*2 E3 F#3'],['Em','G3 F#3 G3 A3 B3 G3 A3'],['Em','B3*5 E3 F#3'],['Em','G3 F#3 G3 A3 B3 G3 A3'],['Em','B3*5 B3 C#4']],
+ [['D','D4 C#4 E4 D4 C#4 B3 A3'],['Em','E4*2 E4 D4 C#4 B3 A3'],['Gm:3 Dm:4','G3 A3 B3 G3 F3 F3 E3'],['Em','E3*7']]],
+ a:'Παραδοσιακός καλαματιανός για μια κοπέλα από το Τσανάκαλε της Μικράς Ασίας.'},
+{t:'Ένα καράβι από τη Χιο',k:'gr lo',l:'Μέτριο',bar:8,bpm:250,st:[0,2,4,6],cnt:K4,
+ ph:[[...ek,ek[0],['G','B3 C4 D4*2 R B3 C4 C#4']],[...ek,['D','D4 C#4 E4 D4 C4 B3 A#3 B3'],['G','G3*2 F#3*2 E3*2 D3*2']],
+ [['G','G3*3 G3 A3 G3 F#3 G3'],['Am','A3*3 B3 C4 B3 C4 D4'],['G','B3*3 G3 B3 G3 B3 C4'],['G','D4*2 C#4 D4 E4 D4 C4 B3']],
+ [['D','A3*3 G3 D4 C4 B3 A3'],['G','G3*4 R D3 F#3 G3'],['Am','A3*3 C4 B3 A3 G3 F#3'],['D','E3*2 D3*2 F#3 G3 A3 F#3'],['G','G3*8']]],
+ a:'Νησιώτικος συρτός. Το σιγανό μέρος στην αρχή της μελωδίας είναι η εισαγωγή των οργάνων.'},
+{t:'Την καρδιά μ’ την κλειδωμένη',k:'gr lo',l:'Μέτριο',bar:6,bpm:230,st:[0,3],cnt:K6,
+ ph:[[['Am','A3*3 E4*3'],['Am','E4*5 D4'],['G','D4*3 C4*3'],['C','E4 E4*5']],[['Dm','D4*3 C4*2 B3'],['Dm','A3*2 B3 C4*2 D4'],['Am','C4*2 B3 A3*2 B3'],['Am','A3 A3*2 R*3']],
+ [['G','G3*3 C4*3'],['G','C4*2 B3 A3*2 G3'],['Am','A3*3 C4*2 D4'],['Am','A3 A3*2 R*3']],[['G','G3*3 C4*3'],['G','C4*2 B3 A3*2 G3'],['Am','A3*3 C4*2 D4'],['Am','A3 A3*2 R*3']]],
+ a:'Παραδοσιακό τραγούδι αγάπης από τη Θράκη, σε ρυθμό ζωναράδικου.'},
+{t:'Κρητικός συρτός',k:'gr',l:'Μέτριο',bar:8,bpm:240,st:[0,2,4,6],cnt:K4,
+ ph:[[...kr,['Am:4 Dm:4','A3 B3 C4 D4 E4 D4 D4*2']],[...kr,['Am','A3*3 G3 F#3 G3 A3*2']]],
+ a:'Παραδοσιακός σκοπός της Κρήτης, γνωστός και ως «Τα μαύρα ρούχα».'},
+{t:'Άιντε Μανταλιώ',k:'re gr lo',l:'Πιο δύσκολο, ζεϊμπέκικο',bar:18,bpm:240,st:[0,3,6,8,11,14,16],cnt:'Εννέα χτύποι, αργά',
+ ph:[[['D:8 A:3 D:5 A:2','F#3 F#3*.5 G3*.5 F#3 E3 D3*2 F#3*2 F#3 E3*.5 F#3*.5 E3 D3 D3 E3 F#3 G3 A3*2'],['D:8 A:3 D:7','F#3 F#3*.5 G3*.5 F#3 E3 D3*2 F#3*2 F#3 E3*.5 F#3*.5 E3 D3 D3*2 D3*2 D3*2']],
+ [['G:11 D:7','G3*3 G3*3 G3*2 G3 G3*.5 A3*.5 G3 F#3 A3*2 G#3 A3 F#3*2'],['D','R A3 B3 C4 D4 C4 B3 A3 G#3 A3 B3 G3 A3*2 A3*2 F#3*2']],
+ [['D:8 A:3 D:5 A:2','F#3 F#3*.5 G3*.5 F#3 E3 D3*2 F#3*2 F#3 E3*.5 F#3*.5 E3 D3 D3 E3 F#3 G3 A3*2'],['D:8 A:3 D:7','F#3 F#3*.5 G3*.5 F#3 E3 D3*2 F#3*2 F#3 E3*.5 F#3*.5 E3 D3 D3*2 D3*2 D3*2']]],
+ a:'Παραδοσιακό ζεϊμπέκικο, απλοποιημένο. Από τέτοιους σκοπούς ξεκίνησε το ρεμπέτικο.'},
+{t:'Ζεϊμπέκικο για εξάσκηση',k:'re',l:'Μέτριο, 9/8',bar:9,bpm:120,st:[0,2,4,6,7,8],cnt:'1-2 · 3-4 · 5-6 · 7-8-9',
+ ph:[[['Am','A3*2 C4 B3 A3*2 E3*3'],['Dm','D3 F3 A3*2 F3 E3 D3*3'],['E','E3 G#3 B3*2 D4 C4 B3*3'],['Am','C4 B3 A3 G#3 A3*2 A3*3']],
+ [['Dm','A3 D4 F4*2 E4 D4 A3*3'],['Am','C4 E4 E4*2 D4 C4 A3*3'],['E','B3 C4 B3 A3 G#3 F3 E3*3'],['Am','A3 C4 B3 G#3 A3*2 A3*3']]],
+ a:'Καινούρια μελωδία, γραμμένη για την εφαρμογή, για να μάθεις τον ρυθμό του ζεϊμπέκικου.'},
+{t:'Χασάπικο για εξάσκηση',k:'re',l:'Εύκολο',bar:4,bpm:120,st:[0,1,2,3],cnt:K4,
+ ph:[[['Am','E3 A3 C4 B3'],['Am','A3*3 R'],['G','D4 C4 B3 A3'],['G','G3*3 R']],[['F','F3 A3 C4 A3'],['F','F3 G3 A3*2'],['E','G#3 F3 G#3 B3'],['E','E3*4']],
+ [['Am','E4 D4 C4 E4'],['Am','A3*3 R'],['Dm','F4 E4 D4 F4'],['Dm','A3*3 R']],[['Am','C4 B3 A3 C4'],['E','B3 A3 G#3 B3'],['Am','A3*4'],['Am','A3*2 R*2']]],
+ a:'Καινούρια μελωδία, γραμμένη για την εφαρμογή, με τις συγχορδίες που ακούγονται σε πολλά ρεμπέτικα.'},
+{t:'Μπαλάντα της αγάπης',k:'lo',l:'Εύκολο',bar:6,bpm:150,st:[0,3],cnt:K6,
+ ph:[[['C','G3*2 E3 G3*2 C4'],['Am','C4*2 B3 A3*3'],['F','A3*2 F3 A3*2 C4'],['G','B3*2 A3 G3*3']],[['C','G3*2 E3 G3*2 C4'],['Am','E4*2 D4 C4*3'],['F','D4*2 C4 A3*2 B3'],['G:3 C:3','B3 A3 B3 C4*3']]],
+ a:'Καινούρια μελωδία, γραμμένη για την εφαρμογή. Ντο, Λα μινόρε, Φα, Σολ: με αυτές τις τέσσερις παίζονται πολλά τραγούδια της αγάπης.'},
+{t:'Όρα Λι',k:'lo xe ez',l:'Εύκολο',bar:4,bpm:92,st:[0,1,2,3],cnt:K4,
+ ph:[al,al,[['C','E4 E4 E4*2'],['E7','E4 E4 E4*2'],['Am','E4 D4 C4 D4'],['C','E4*4']],[['A7','E4 E4 F4 E4'],['D7','D4 A3 D4*2'],['G7','C4 B3 A3 B3'],['C','C4*4']]],
+ a:'Αμερικανικό τραγούδι αγάπης του 1861 (Aura Lee). Τη μελωδία του την έκανε παγκόσμια γνωστή ο Έλβις Πρίσλεϊ.'},
+{t:'Η Μπόνι μου',k:'lo xe',l:'Εύκολο',bar:3,bpm:125,st:[0,1,2],cnt:'1 · 2 · 3',
+ ph:[[['','G3'],...mb],[['C','E4 D4 C4'],['F','C4 B3 C4'],['G','D4*3'],['G','R*2 G3']],mb,[['F','A3 D4 C4'],['G','B3 A3 B3'],['C','C4*3'],['C','R*3']]],
+ a:'Σκωτσέζικο παραδοσιακό (My Bonnie), για την αγάπη που είναι πέρα από τη θάλασσα.'},
+{t:'Θαυμαστή Χάρη',k:'xe ez',l:'Εύκολο',bar:3,bpm:84,st:[0,1,2],cnt:'1 · 2 · 3',
+ ph:[[['','D3'],...am],[am[0],am[1],['D7','D4*3'],['D7','D4*2 B3']],[['G','D4*2 B3*.5 G3*.5'],...am.slice(1)],[am[0],['D7','B3*2 A3'],['G','G3*3'],['G','G3*2 R']]],
+ a:'Ο ύμνος Amazing Grace, με μελωδία του 19ου αιώνα.'},
+{t:'Για τα παλιά (Πρωτοχρονιάτικο)',k:'xm xe',l:'Εύκολο',bar:4,bpm:96,st:[0,1,2,3],cnt:K4,
+ ph:[[['','D3'],['G','G3*1.5 G3*.5 G3 B3'],['D7','A3*1.5 G3*.5 A3 B3'],['G','G3*1.5 G3*.5 B3 D4'],['C','E4*3 E4']],[['G','D4*1.5 B3*.5 B3 G3'],['D7','A3*1.5 G3*.5 A3 B3'],['C:2 D7:2','G3*1.5 E3*.5 E3 D3'],['G','G3*3 E4']],
+ [['G','D4*1.5 B3*.5 B3 G3'],['D7','A3*1.5 G3*.5 A3 E4'],['G','D4*1.5 B3*.5 B3 D4'],['C','E4*3 E4']],[['G','D4*1.5 B3*.5 B3 G3'],['D7','A3*1.5 G3*.5 A3 B3'],['C:2 D7:2','G3*1.5 E3*.5 E3 D3'],['G','G3*3 R']]],
+ a:'Σκωτσέζικο παραδοσιακό (Auld Lang Syne), που τραγουδιέται σε όλο τον κόσμο την Πρωτοχρονιά.'},
+{t:'Όταν οι άγιοι',k:'xe ez',l:'Πολύ εύκολο',bar:4,bpm:140,st:[0,1,2,3],cnt:K4,
+ ph:[[['C','R C3 E3 F3'],['C','G3*4'],['C','R C3 E3 F3'],['C','G3*4']],[['C','R C3 E3 F3'],['C','G3*2 E3*2'],['C','C3*2 E3*2'],['G','D3*4']],
+ [['G','R E3 E3 D3'],['C','C3*3 C3'],['C','E3*2 G3*2'],['F','F3*4']],[['F','R*2 E3 F3'],['C','G3*2 E3*2'],['G','C3*2 D3*2'],['C','C3*4']]],
+ a:'Αμερικανικό παραδοσιακό (When the Saints), από τα πιο εύθυμα.'},
+{t:'Το σπίτι του ήλιου',k:'xe',l:'Μέτριο, μόνο συγχορδίες',bar:6,bpm:170,st:[0,1,2,3,4,5],cnt:K6,
+ ph:[['Am','C','D','F'],['Am','C','E','E'],['Am','C','D','F'],['Am','E','Am','E']].map(p=>p.map(c=>[c,'R*6'])),
+ a:'Αμερικανικό παραδοσιακό (The House of the Rising Sun). Εδώ έχεις τη συνοδεία.'}];
+const RY={h:['Χασάπικο, 2/4',2,100,[0,1],'1 · 2'],b:['Μπαλάντα ή συρτός, 4/4',4,100,[0,1,2,3],K4],v:['Βαλς, 3/4',3,110,[0,1,2],'1 · 2 · 3'],k:['Καλαματιανός, 7/8',7,240,[0,3,5],K7],z:['Ζεϊμπέκικο, 9/8',9,120,[0,2,4,6,7,8],'1-2 · 3-4 · 5-6 · 7-8-9'],t:['Τσιφτετέλι, 8/8',8,260,[0,1.5,3,4,6],K8],x:['Αργό, 6/8',6,150,[0,3],K6]};
+const SONGS=[
+{t:'Φεγγαράκι μου λαμπρό',k:'gr ez',l:'Πολύ εύκολο',bar:4,bpm:100,st:[0,1,2,3],cnt:'1 · 2 · 3 · 4',
+ ph:[tw1,[...tw2,...tw2],tw1],
+ ly:['Φεγ γα ρά κι μου λα μπρό φέγ γε μου να περ πα τώ','να πη γαί νω στο σχο λειό να μα θαί νω γράμ μα τα','γράμ μα τα σπου δάγ μα τα του Θε ού τα πράγ μα τα'],
+ a:'Παραδοσιακό παιδικό, πάνω σε παλιά γαλλική μελωδία του 18ου αιώνα.'},
+{t:'Ωδή στη Χαρά',k:'ez xe',l:'Πολύ εύκολο',bar:4,bpm:112,st:[0,1,2,3],cnt:'1 · 2 · 3 · 4',
+ ph:[od1,od2,[['G','D3 D3 E3 C3'],['G','D3 E3*.5 F3*.5 E3 C3'],['G','D3 E3*.5 F3*.5 E3 D3'],['C:2 G:2','C3 D3 G2*2']],od2],
+ a:'Από την Ενάτη Συμφωνία του Μπετόβεν (1824).'},
+{t:'Τρίγωνα, κάλαντα',k:'xm ez',l:'Εύκολο',bar:4,bpm:132,st:[0,1,2,3],cnt:'1 · 2 · 3 · 4',
+ ph:[ji,[['F','F3 F3 F3*1.5 F3*.5'],['C','F3 E3 E3 E3*.5 E3*.5'],['D7','E3 D3 D3 E3'],['G','D3*2 G3*2']],ji,[['F','F3 F3 F3*1.5 F3*.5'],['C','F3 E3 E3 E3*.5 E3*.5'],['G','G3 G3 F3 D3'],['C','C3*4']]],
+ a:'Το ρεφρέν της γνωστής χριστουγεννιάτικης μελωδίας του Τζέιμς Πίερποντ (1857).'},
+{t:'Άγια Νύχτα',k:'xm',l:'Εύκολο',bar:3,bpm:84,st:[0,1,2],cnt:'1 · 2 · 3',
+ ph:[[['C',sl],['C','E3*3'],['C',sl],['C','E3*3']],[['G','D4*2 D4'],['G','B3*3'],['C','C4*2 C4'],['C','G3*3']],sf,sf,[['G','D4*2 D4'],['G','F4*1.5 D4*.5 B3'],['C','C4*3'],['C','E4*3']],[['C','C4 G3 E3'],['G','G3*1.5 F3*.5 D3'],['C','C3*3'],['C','R*3']]],
+ a:'Μελωδία του Φραντς Γκρούμπερ (Αυστρία, 1818). Γράφτηκε για να συνοδεύεται από κιθάρα.'},
+{t:'Σαμιώτισσα',k:'gr lo',l:'Μέτριο, 7/8',bar:7,bpm:250,st:[0,3,5],cnt:'1-2-3 · 1-2 · 1-2',
+ ph:[sa(0),sa(1),sc(0),sc(1)],
+ a:'Παραδοσιακός καλαματιανός. Ο ρυθμός έχει τρία χτυπήματα: ένα μακρύ και δύο κοντά.',
+ w:'Σαμιώτισσα, Σαμιώτισσα,\nπότε θα πας στη Σάμο;\nΡόδα θα ρίξω στο γιαλό,\nΣαμιώτισσα,\nτριαντάφυλλα στην άμμο.'},
+{t:'Πράσινα μανίκια',k:'lo xe',l:'Μέτριο',bar:6,bpm:170,st:[0,3],cnt:'1-2-3 · 4-5-6',
+ ph:[[['','A3'],...g1,...g2],[...g1,...g3],[...g4,...g2b],[...g4,...g3]],
+ a:'Αγγλικό τραγούδι αγάπης του 16ου αιώνα (Greensleeves), από τα πιο αγαπημένα στην κιθάρα.'},
+...MORE];
+
+function note(s){const [a,d]=s.split('*'),dur=d?+d:1;if(a[0]=='R')return{r:1,d:dur};
+ const sh=a.includes('#')?1:a[1]=='b'?-1:0,m=PC[a[0]]+sh+12*(+a.slice(-1)+1);
+ let k=5;while(k>0&&OPEN[k]>m)k--;
+ return{l:a[0],nm:GR[a[0]]+(sh>0?'♯':sh?'♭':''),m,d:dur,k,fr:m-OPEN[k]}}
+const sum=a=>a.reduce((x,y)=>x+y.d,0);
+const prep=S=>{let t=0;S.mel=[];S.cho=[];S.str=[];S.clk=[];S.P=S.ph.map((bars,pi)=>{const ly=S.ly?S.ly[pi].split(' '):[];let li=0;
+ const P={t,bars:bars.map(([c,n])=>{const ns=n.split(' ').map(note),len=sum(ns);let x=t;
+  ns.forEach(e=>{e.t=x;e.p=pi;x+=e.d;if(!e.r){e.y=ly[li++];e.i=S.mel.push(e)-1}});
+  const cs=[];if(c){x=t;c.split(' ').forEach(q=>{const [nm,d]=q.split(':'),e={c:nm,t:x,d:d?+d:len,p:pi};x+=e.d;e.i=S.cho.push(e)-1;cs.push(e)});
+   S.st.forEach(o=>{if(o<len){const e=cs.filter(v=>v.t<=t+o).pop();S.str.push({t:t+o,c:e.c})}})}
+  const off=len<S.bar&&!c?S.bar-len:0;S.st.forEach(o=>{if(o>=off&&o-off<len)S.clk.push({t:t+o-off,h:o==0})});
+  t+=len;return{ns,cs,len}})};P.e=t;return P});S.end=t;return S};
+SONGS.forEach(prep);
+let own=[];try{own=JSON.parse(localStorage.getItem('kithara-dika')||'[]')}catch(e){}
+const mk=o=>{const [,bar,bpm,s,cnt]=RY[o.r]||RY.b,ph=[],q=o.c.filter(c=>CH[c]);for(let i=0;i<q.length;i+=4)ph.push(q.slice(i,i+4).map(c=>[c,'R*'+bar]));
+ return prep({t:o.t,id:o.id,k:'my',l:'Δικό μου',bar,bpm,st:s,cnt,ph,a:'Δικό σου τραγούδι, με συγχορδίες.',w:o.w})};
+own.forEach(o=>{try{SONGS.push(mk(o))}catch(e){}});
+
+/* Ήχος: παλλόμενη χορδή (Karplus-Strong) */
+let ac,out,bufs={},live=[];
+function audio(){if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();
+  const b=ac.createBiquadFilter();b.type='peaking';b.frequency.value=200;b.gain.value=4;b.connect(out);out.connect(ac.destination);out.inn=b}
+ if(ac.state!='running')ac.resume()}
+function buf(m){if(bufs[m])return bufs[m];const sr=ac.sampleRate,f=440*2**((m-69)/12),L=sr/f-.5,N=Math.floor(L),fr=L-N,len=Math.floor(sr*2.8),b=ac.createBuffer(1,len,sr),o=b.getChannelData(0),d=new Float32Array(N+1);
+ let p=0;for(let i=0;i<=N;i++){p=.55*p+.45*(Math.random()*2-1);d[i]=p}
+ const pk=Math.floor(N*.2),c=d.slice();for(let i=0;i<=N;i++)d[i]=c[i]-.8*c[(i+N+1-pk)%(N+1)];
+ const g=.998**(110/f>1?1:Math.min(1.6,f/220));let i=0,last=0;
+ for(let n=0;n<len;n++){const j=(i+1)%(N+1),k=(i+2)%(N+1),a=d[i],q=d[j]; // γραμμική παρεμβολή για σωστό κούρδισμα
+  const y=q*(1-fr)+a*fr;const z=g*.5*(y+last);last=y;o[n]=y;d[i]=z;i=j}
+ let mx=0;for(let n=0;n<len;n++)mx=Math.max(mx,Math.abs(o[n]));for(let n=0;n<len;n++)o[n]*=.8/mx*Math.min(1,(len-n)/(sr*.4));
+ return bufs[m]=b}
+function pluck(m,at,v,dur){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf(m);at=Math.max(at,ac.currentTime);g.gain.setValueAtTime(v,at);
+ if(dur){g.gain.setValueAtTime(v,at+dur);g.gain.exponentialRampToValueAtTime(.001,at+dur+.25);}
+ s.connect(g);g.connect(out.inn);s.start(at);if(dur)s.stop(at+dur+.3);live.push(s);s.onended=()=>live=live.filter(x=>x!=s)}
+function strum(c,at,v,dur){let i=0;CH[c].f.forEach((f,k)=>{if(f>=0)pluck(OPEN[k]+f,at+.018*i++,v,dur)})}
+function click(at,h){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=h?1500:1000;g.gain.setValueAtTime(.25,at);g.gain.exponentialRampToValueAtTime(.001,at+.05);o.connect(g);g.connect(out);o.start(at);o.stop(at+.06);live.push(o)}
+function hush(){live.forEach(s=>{try{s.stop()}catch(e){}});live=[]}
+
+/* Κατάσταση */
+let st={s:'',cat:'',mode:'mel',spd:65,loop:false,met:false,both:true};
+try{Object.assign(st,JSON.parse(localStorage.getItem('kithara')||'{}'))}catch(e){}
+let first=!SONGS.some(x=>x.t===st.s);
+let S=SONGS.find(x=>x.t===st.s)||SONGS[0],cur=0,ph=0,on=false,timer,base,b0,seen;
+const save=()=>{try{localStorage.setItem('kithara',JSON.stringify(st))}catch(e){}};
+const list=()=>md()=='mel'?S.mel:S.cho;
+const md=()=>S.mel.length?st.mode:'ch';
+const h$=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CAT={'':'Όλα',gr:'Ελληνικά',lo:'Της αγάπης',re:'Ρεμπέτικος ρυθμός',xm:'Γιορτινά',ez:'Για αρχή',xe:'Ξένα',my:'Δικά μου'};
+const rate=()=>S.bpm*st.spd/6000; // μονάδες ανά δευτερόλεπτο
+const pos=()=>b0+(ac.currentTime-base)*rate();
+
+/* Σχέδιο ταστιέρας */
+const X=f=>f==0?34:52+(f-.5)*84,Y=k=>206-k*36;
+const esc=k=>6-k;
+function neck(dots,mute){let h='<rect x="52" y="10" width="342" height="212" rx="4" fill="#5b2c20"/><rect x="52" y="10" width="342" height="70" rx="4" fill="#6b3628"/><rect x="46" y="8" width="8" height="216" rx="2" fill="#fbeed0"/>';
+ for(let f=1;f<=4;f++)h+=`<rect x="${50+f*84}" y="10" width="4" height="212" fill="#d9c9a4"/><text x="${X(f)}" y="231" fill="#fbe6bd" font-size="11" text-anchor="middle"></text>`;
+ h+=`<circle cx="${X(3)}" cy="116" r="7" fill="#f4e3bd" opacity=".75"/>`;
+ for(let k=0;k<6;k++)h+=`<rect x="50" y="${Y(k)-(3.4-k*.45)/2}" width="344" height="${3.4-k*.45}" fill="${k<3?'#d8b26a':'#efe9dc'}"/><text x="8" y="${Y(k)+6}" fill="#fbe6bd" font-size="16" font-weight="600">${esc(k)}</text>`;
+ (mute||[]).forEach(k=>h+=`<text x="34" y="${Y(k)+8}" fill="#ff9c8f" font-size="24" font-weight="800" text-anchor="middle">×</text>`);
+ dots.forEach(d=>h+=`<circle cx="${X(d.f)}" cy="${Y(d.k)}" r="${d.f?16:13}" fill="${d.c}" stroke="#1c0c0a" stroke-width="2"/><text x="${X(d.f)}" y="${Y(d.k)+7}" fill="#1c0c0a" font-size="${d.f?20:17}" font-weight="800" text-anchor="middle">${d.g}</text>`);
+ $('neck').innerHTML=h}
+const LET=['C','C','D','D','E','F','F','G','G','A','A','B'];
+const FN=['','δείκτης','μέσος','παράμεσος','μικρό'];
+function showChord(c){const q=CH[c];neck(q.f.map((f,k)=>({f,k,g:f?q.g[k]:0,c:COL[LET[(OPEN[k]+f)%12]]})).filter(d=>d.f>=0),q.f.map((f,k)=>f<0?k:-1).filter(k=>k>=0));
+ $('big').textContent=q.n;$('how').innerHTML=(c=='F'?'Ο δείκτης πατά μαζί<br>1η και 2η χορδή':`Στα βιβλία γράφεται ${q.s}<br>Χτύπα προς τα κάτω`)}
+function show(){const e=list()[cur];if(!e)return;
+ if(md()=='mel'){neck([{f:e.fr,k:e.k,g:e.fr,c:COL[e.l]}]);$('big').textContent=e.nm;$('how').innerHTML=`${esc(e.k)}η χορδή<br>`+(e.fr?`${e.fr}ο τάστο, ${FN[e.fr]}`:'ανοιχτή, χωρίς δάχτυλο')}
+ else showChord(e.c);
+ if(e.p!=ph){ph=e.p;phrase()}
+ document.querySelectorAll('#bars .on').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('#bars .ch button').forEach(x=>x.setAttribute('aria-pressed',md()=='ch'&&+x.dataset.i==cur));
+ if(md()=='mel')document.querySelector(`#bars .n[data-i="${cur}"]`)?.classList.add('on')}
+function phrase(){const P=S.P[ph];
+ $('phead').innerHTML='<b>Φράση</b>'+S.P.map((_,i)=>`<button data-p="${i}" aria-label="Φράση ${i+1}" aria-pressed="${i==ph}">${i+1}</button>`).join('');
+ $('bars').innerHTML=P.bars.map(b=>`<div class="bar"><div class="ch">${b.cs.map(c=>`<button data-c="1" data-i="${c.i}" aria-pressed="false">${CH[c.c].n}</button>`).join('')}</div>${md()=='mel'?`<div class="ns">${b.ns.map(n=>n.r?'':`<button class="n" data-i="${n.i}" style="background:${COL[n.l]}">${n.nm}<small>${n.y||esc(n.k)+'η · '+n.fr}</small></button>`).join('')}</div>`:`<div>${b.cs.length?S.cnt:'Περίμενε'}</div>`}</div>`).join('')}
+
+function song(i){stop();S=SONGS[i];st.s=S.t;cur=0;ph=0;save();ui()}
+function ui(){
+ if(!CAT[st.cat]||(st.cat=='my'&&!SONGS.some(x=>x.id)))st.cat='';
+ $('title').textContent=S.t;
+ $('cats').innerHTML=Object.keys(CAT).filter(c=>c!='my'||SONGS.some(x=>x.id)).map(c=>`<button data-k="${c}" aria-pressed="${c==st.cat}">${CAT[c]}</button>`).join('');
+ $('songs').innerHTML=SONGS.map((s,i)=>!st.cat||s.k.split(' ').includes(st.cat)?`<button data-s="${i}" aria-pressed="${s==S}">${h$(s.t)}<small>${s.l}</small></button>`:'').join('');
+ $('modes').hidden=$('both').hidden=!S.mel.length;$('del').hidden=!S.id;
+ $('mMel').setAttribute('aria-pressed',md()=='mel');$('mCh').setAttribute('aria-pressed',md()=='ch');
+ for(const k of['loop','met','both'])$(k).setAttribute('aria-pressed',st[k]);
+ $('both').textContent=md()=='mel'?'Να ακούγεται και η συνοδεία':'Να ακούγεται και η μελωδία';
+ $('spd').value=st.spd;$('spdv').textContent=st.spd+'%';$('about').textContent=S.a;$('words').textContent=S.w||'';
+ const u=[...new Set(S.cho.map(c=>c.c))];
+ $('shapes').innerHTML=u.map(c=>`<button data-c="${c}">${CH[c].n}${mini(CH[c])}</button>`).join('');
+ phrase();show()}
+function mini(q){let h='<svg viewBox="0 0 120 128" aria-hidden="true"><rect x="14" y="20" width="92" height="4" fill="currentColor"/>';
+ for(let f=1;f<=4;f++)h+=`<rect x="14" y="${20+f*25}" width="92" height="1.5" fill="currentColor"/>`;
+ q.f.forEach((f,k)=>{const x=15+k*18;h+=`<rect x="${x-.75}" y="20" width="1.5" height="101" fill="currentColor"/>`;
+  h+=f>0?`<circle cx="${x}" cy="${8+f*25}" r="9" fill="#c1291f"/><text x="${x}" y="${13+f*25}" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">${q.g[k]}</text>`:`<text x="${x}" y="15" font-size="15" font-weight="600" fill="currentColor" text-anchor="middle">${f?'×':'0'}</text>`});
+ return h+'</svg>'}
+
+/* Αναπαραγωγή */
+function start(){audio();hush();const e=list()[cur];let t=st.loop?S.P[ph].t:(cur==0?0:e.t);on=true;$('play').textContent='■ Σταμάτα';
+ const g=S.st,n=S.bar,r=rate();base=ac.currentTime+.15+n/r;b0=t;seen=t-1e-6;g.forEach(o=>click(ac.currentTime+.15+o/r,o==0)); // ένα μέτρο προετοιμασίας
+ timer=setInterval(tick,25)}
+function stop(){on=false;clearInterval(timer);if(ac)hush();$('play').textContent='▶ Άκου'}
+function tick(){const r=rate(),p=pos(),end=st.loop?S.P[ph].e:S.end,to=Math.min(p+.12*r,end-1e-6),at=t=>base+(t-b0)/r,I=e=>e.t>seen&&e.t<=to;
+ if(to>seen){const mel=md()=='mel';
+  if(mel||st.both)S.mel.filter(I).forEach(e=>pluck(e.m,at(e.t),mel?.75:.4,e.d/r));
+  if(!mel||st.both)S.str.filter(I).forEach(e=>strum(e.c,at(e.t),mel?.13:.32,1.6));
+  if(st.met)S.clk.filter(I).forEach(e=>click(at(e.t),e.h));
+  seen=to}
+ if(p>=end){if(st.loop){const P=S.P[ph];base+=(end-b0)/r;b0=P.t;seen=P.t-1e-6;return}stop();cur=0;show();return}
+ if(p<b0)return;
+ const L=list();let i=-1;for(let j=0;j<L.length;j++)if(L[j].t<=p+.02*r)i=j;
+ if(st.loop&&i>=0&&L[i].p!=ph)i=L.findIndex(x=>x.p==ph);
+ if(i>=0&&i!=cur){cur=i;show()}}
+function one(i){stop();audio();const L=list();cur=(i+L.length)%L.length;show();const e=L[cur];md()=='mel'?pluck(e.m,0,.8):strum(e.c,0,.35)}
+let fresh=true;
+$('play').onclick=()=>on?stop():start();
+$('next').onclick=()=>{one(fresh&&cur==0?0:cur+1);fresh=false};
+$('prev').onclick=()=>one(cur-1);
+$('songs').onclick=e=>{const b=e.target.closest('button');if(b){fresh=true;song(+b.dataset.s);$('pick').open=false}};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(b){st.cat=b.dataset.k;save();ui()}};
+const mode=m=>{stop();const p=ph;st.mode=m;cur=Math.max(0,list().findIndex(x=>x.p==p));fresh=cur==0;save();ui()};
+$('mMel').onclick=()=>mode('mel');$('mCh').onclick=()=>mode('ch');
+$('phead').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=on;stop();ph=+b.dataset.p;cur=list().findIndex(x=>x.p==ph);phrase();show();fresh=false;if(w)start()};
+$('bars').onclick=e=>{const b=e.target.closest('button');if(!b)return;fresh=false;if(!b.dataset.c)return one(+b.dataset.i);if(md()=='ch')return one(+b.dataset.i);stop();audio();const c=S.cho[+b.dataset.i].c;showChord(c);strum(c,0,.35)};
+$('shapes').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();audio();showChord(b.dataset.c);strum(b.dataset.c,0,.35);$('stage').scrollIntoView({block:'start'})};
+for(const k of['loop','met','both'])$(k).onclick=()=>{const w=on;if(k=='loop')stop();st[k]=!st[k];$(k).setAttribute('aria-pressed',st[k]);save();if(k=='loop'&&w)start()};
+$('spd').oninput=e=>{if(on){const p=pos();if(p<b0)stop();else{b0=p;base=ac.currentTime}}st.spd=+e.target.value;$('spdv').textContent=st.spd+'%';save()};
+$('tune').innerHTML=OPEN.map((m,k)=>`<button data-k="${k}">${GR[LET[m%12]]}<small>${esc(k)}η χορδή${k==0?', χοντρή':k==5?', λεπτή':''}</small></button>`).join('');
+$('tune').onclick=e=>{const b=e.target.closest('button');if(b){stop();audio();hush();pluck(OPEN[+b.dataset.k],0,.9)}};
+/* Δικά μου τραγούδια */
+let seq=[];
+const keepOwn=()=>{try{localStorage.setItem('kithara-dika',JSON.stringify(own));return true}catch(e){return false}};
+const drawSeq=()=>$('seq').innerHTML=seq.length?seq.map(c=>`<span>${CH[c].n}</span>`).join(''):'Πάτα τις συγχορδίες με τη σειρά που παίζονται.';
+$('myr').innerHTML=Object.keys(RY).map(k=>`<option value="${k}">${RY[k][0]}</option>`).join('');
+$('pal').innerHTML=Object.keys(CH).map(c=>`<button data-c="${c}">${CH[c].n}<small>${CH[c].s}</small></button>`).join('');
+$('pal').onclick=e=>{const b=e.target.closest('button');if(!b||seq.length>=200)return;stop();audio();hush();strum(b.dataset.c,0,.35);seq.push(b.dataset.c);drawSeq()};
+$('undo').onclick=()=>{seq.pop();drawSeq()};
+$('again').onclick=()=>{if(seq.length<=100)seq=seq.concat(seq);drawSeq()};
+$('myt').oninput=()=>{const q=$('myt').value.trim();$('yt').href='https://www.youtube.com/'+(q?'results?search_query='+encodeURIComponent(q):'')};
+$('keep').onclick=()=>{const t=$('myt').value.trim();if(!t||!seq.length){$('say').textContent=t?'Βάλε τουλάχιστον μία συγχορδία.':'Γράψε πρώτα τον τίτλο.';return}
+ if(SONGS.some(x=>x.t===t)){$('say').textContent='Υπάρχει ήδη τραγούδι με αυτόν τον τίτλο. Άλλαξέ τον λίγο.';return}
+ const o={id:Date.now(),t,r:$('myr').value,c:seq,w:$('myw').value};own.push(o);const ok=keepOwn();SONGS.push(mk(o));seq=[];drawSeq();$('myt').value=$('myw').value='';fresh=true;song(SONGS.length-1);
+ $('say').textContent=ok?'Μπήκε στη λίστα σου: '+t:'Παίζει τώρα, αλλά ο περιηγητής δεν το αποθήκευσε.';$('pick').scrollIntoView({block:'start'})};
+let sure=0;
+$('del').onclick=()=>{if(!sure){sure=1;$('del').textContent='Πάτα ξανά για να σβηστεί οριστικά';setTimeout(()=>{sure=0;$('del').textContent='Σβήσε αυτό το τραγούδι'},4000);return}
+ sure=0;$('del').textContent='Σβήσε αυτό το τραγούδι';own=own.filter(o=>o.id!=S.id);keepOwn();SONGS.splice(SONGS.indexOf(S),1);song(0)};
+drawSeq();$('pick').open=first;
+ui();
+if(location.hash=='#test')window.__t={SONGS};
+}
+</script>
+<script src="https://cdn.jsdelivr.net/gh/Christos1354/ypografi@main/ypografi.js" defer></script>
+</body>
+</html>
